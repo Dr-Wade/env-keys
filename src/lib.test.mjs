@@ -33,8 +33,9 @@ test("reads: the forms the code uses, and a name built from a prefix", () => {
         "process.env.DATABASE_URL", 'process.env["PORT"]', "import.meta.env.VITE_APP_API_URL",
         "env.RUSTFS_BUCKET", 'env("RELAY_PUBLIC_URL")', "config.getOrThrow<string>('BETTER_AUTH_SECRET')",
         "`PAYMENTS_TOKEN__${slug}`", "process.env.lowercase",
+        'this.configService.get("AUTH_ISSUER")', 'ORDER.get("MAT")', 'cache.get("KEY_NAME")',
     ].join("\n"));
-    assert.deepEqual([...names].sort(), ["BETTER_AUTH_SECRET", "DATABASE_URL", "PORT", "RELAY_PUBLIC_URL", "RUSTFS_BUCKET", "VITE_APP_API_URL"]);
+    assert.deepEqual([...names].sort(), ["AUTH_ISSUER", "BETTER_AUTH_SECRET", "DATABASE_URL", "PORT", "RELAY_PUBLIC_URL", "RUSTFS_BUCKET", "VITE_APP_API_URL"]);
     assert.deepEqual([...families], ["PAYMENTS_TOKEN__"]);
 });
 

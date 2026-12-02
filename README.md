@@ -20,7 +20,7 @@ Zero dependencies, Node 22 or later. The Infisical CLI is needed for `pull` and 
 In a Node repo, as a dev dependency pinned to a tag:
 
 ```sh
-pnpm add -D github:Dr-Wade/env-keys#v1.0.0
+pnpm add -D github:Dr-Wade/env-keys#v1.0.1
 ```
 
 ```json
@@ -31,7 +31,7 @@ pnpm add -D github:Dr-Wade/env-keys#v1.0.0
 }
 ```
 
-Anywhere else: `npx --yes github:Dr-Wade/env-keys#v1.0.0 <command>`.
+Anywhere else: `npx --yes github:Dr-Wade/env-keys#v1.0.1 <command>`.
 
 ## env.keys.json
 
@@ -109,4 +109,4 @@ node --test "src/*.test.mjs"
 ```
 
 `src/lib.mjs` is pure (names in, names out); `bin/env-keys.mjs` does the I/O. Release by tagging
-`vX.Y.Z` and moving `v1`.
+`vX.Y.Z`; repos pin an exact tag and bump it on purpose.

@@ -100,7 +100,9 @@ const READS = [
     /\benv\.([A-Z][A-Z0-9_]*)\b/g,
     /\benv\(\s*["'`]([A-Z][A-Z0-9_]*)["'`]/g,
     /\benv\[\s*["'`]([A-Z][A-Z0-9_]*)["'`]\s*\]/g,
-    /\.get(?:OrThrow)?(?:<[^>()]*>)?\(\s*["'`]([A-Z][A-Z0-9_]{2,})["'`]/g,
+    // A config service (`config.get("X")`, `this.configService.getOrThrow<string>("X")`), not any
+    // `.get`: `ORDER.get("MAT")` on a Map is not a variable.
+    /\b\w*[cC]onfig\w*\??\.get(?:OrThrow)?(?:<[^>()]*>)?\(\s*["'`]([A-Z][A-Z0-9_]{2,})["'`]/g,
     /\bgetenv\(\s*["'`]([A-Z][A-Z0-9_]*)["'`]/g,
     /\bos\.environ(?:\.get\(|\[)\s*["'`]([A-Z][A-Z0-9_]*)["'`]/g,
 ];

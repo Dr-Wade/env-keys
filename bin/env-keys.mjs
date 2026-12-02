@@ -251,7 +251,7 @@ async function dokploy() {
     if (plan.blocked.length) {
         const one = plan.blocked.length === 1;
         fail(`Refusing: the app has ${plan.blocked.join(", ")} today and env.keys.json would drop ${one ? "it" : "them"}. ` +
-            `Give ${one ? "it" : "them"} to ${where} in the list, or add the name${one ? "" : "s"} to "retired" once nothing reads ${one ? "it" : "them"}.`);
+            `Give ${one ? "it" : "them"} to ${env} in the list ("in"), or add the name${one ? "" : "s"} to "retired" once nothing reads ${one ? "it" : "them"}.`);
     }
     const count = keysFor(list, env, service).length;
     if (plan.unchanged) {

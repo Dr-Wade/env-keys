@@ -71,11 +71,11 @@ test("dokploy: one vault reference per key of the environment, in the folder", (
     assert.equal(dokployEnv(list, "production"), "DATABASE_URL=${{vault.infisical-acme-production./shop:DATABASE_URL}}\n");
 });
 
-test("dokploy plan: refuses to drop a name the list doesn't know; retired names and keys kept from the environment drop", () => {
-    const current = "DATABASE_URL=postgres://x\nSMTP_HOST=mail\nLEFTOVER=1\nPROD_DB_HOST=db\n";
+test("dokploy plan: refuses to drop an unknown name or an optional key; retired names and keys kept from the environment drop", () => {
+    const current = "DATABASE_URL=postgres://x\nSMTP_HOST=mail\nLEFTOVER=1\nPROD_DB_HOST=db\nOIDC_SUBJECT_CLAIM=sub\n";
     const plan = planDokploy(list, "production", current);
-    assert.deepEqual(plan.removed, ["LEFTOVER", "PROD_DB_HOST", "SMTP_HOST"]);
-    assert.deepEqual(plan.blocked, ["LEFTOVER"]);
+    assert.deepEqual(plan.removed, ["LEFTOVER", "OIDC_SUBJECT_CLAIM", "PROD_DB_HOST", "SMTP_HOST"]);
+    assert.deepEqual(plan.blocked, ["LEFTOVER", "OIDC_SUBJECT_CLAIM"], "an optional key set by hand is not dropped silently");
     assert.equal(plan.unchanged, false);
     const again = planDokploy(list, "production", plan.next);
     assert.deepEqual([again.unchanged, again.added, again.removed], [true, [], []]);

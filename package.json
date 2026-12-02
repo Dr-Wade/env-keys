@@ -1,6 +1,6 @@
 {
   "name": "env-keys",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "One list of a repo's environment variables, checked against the code and an Infisical project, and written into Dokploy as vault references.",
   "type": "module",
   "bin": { "env-keys": "bin/env-keys.mjs" },

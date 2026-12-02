@@ -20,7 +20,7 @@ Zero dependencies, Node 22 or later. The Infisical CLI is needed for `pull` and 
 In a Node repo, as a dev dependency pinned to a tag:
 
 ```sh
-pnpm add -D github:Dr-Wade/env-keys#v1.0.1
+pnpm add -D github:Dr-Wade/env-keys#v1.0.2
 ```
 
 ```json
@@ -31,7 +31,7 @@ pnpm add -D github:Dr-Wade/env-keys#v1.0.1
 }
 ```
 
-Anywhere else: `npx --yes github:Dr-Wade/env-keys#v1.0.1 <command>`.
+Anywhere else: `npx --yes github:Dr-Wade/env-keys#v1.0.2 <command>`.
 
 ## env.keys.json
 
@@ -82,8 +82,8 @@ env-keys keys --env <e> [--service <s>]       # the names, one per line
 - **`pull`** uses your own `infisical login`, or the same machine variables (a preview).
 - **`dokploy`** needs `DOKPLOY_URL` and `DOKPLOY_TOKEN`. It replaces the app's env with the
   references and keeps its build settings. It refuses to drop a name the app has today unless the
-  list retires it or keeps it from that environment or service, since a missing variable fails at
-  run time rather than at deploy time.
+  list retires it or gives it only to other environments or services; an optional key (`in: []`)
+  counts as unknown. A missing variable fails at run time rather than at deploy time.
 - **`import`** is the move from a hand-kept Dokploy env: it copies the literal values the app holds
   for the keys the list gives that environment into Infisical, through your own `infisical login`
   (a viewer identity cannot write). Keys Infisical already has are left alone unless

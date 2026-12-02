@@ -204,8 +204,8 @@ export function dokployEnv(list, env, service) {
 
 /**
  * Whether replacing `currentEnv` with the generated one may go ahead. It refuses to drop a name
- * the list doesn't know (set by hand in Dokploy, say), since a dropped variable fails at run time,
- * not at deploy time. A retired name drops, and so does a key the list keeps from this
+ * the list doesn't know (set by hand in Dokploy, say), or an optional key no environment is given,
+ * since a dropped variable fails at run time, not at deploy time. A retired name drops, and so does a key the list keeps from this
  * environment or service: both are decisions written in the list.
  */
 export function planDokploy(list, env, currentEnv, service) {
@@ -214,7 +214,10 @@ export function planDokploy(list, env, currentEnv, service) {
     const after = new Set(parseEnvNames(next));
     const added = [...after].filter((n) => !before.has(n)).sort();
     const removed = [...before].filter((n) => !after.has(n)).sort();
-    const blocked = removed.filter((n) => !list.retired.includes(n) && !list.keys[n]);
+    // A key set nowhere (`in: []`) is optional: a value for it in Dokploy is one someone set by hand,
+    // so dropping it is refused like an unknown name. A key given to other environments or services
+    // drops: that is a decision written in the list.
+    const blocked = removed.filter((n) => !list.retired.includes(n) && !(list.keys[n]?.in.length > 0));
     return { next, added, removed, blocked, unchanged: next.trim() === (currentEnv ?? "").trim() };
 }
 

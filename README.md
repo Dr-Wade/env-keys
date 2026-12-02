@@ -1,3 +1,10 @@
+> **Archived, 2026-12-02.** Superseded before any repo adopted it: a names list in every repo was
+> a custom layer, so each app's config schema (validated at boot) is the list instead, and
+> [`Dr-Wade/dokploy-deploy-action`](https://github.com/Dr-Wade/dokploy-deploy-action)'s Infisical
+> inputs write Dokploy's env from the app's Infisical folder. Its `tools/dokploy-to-infisical.mjs`
+> replaces `import` here, which has known defects (a failed write can leave a temp file of values;
+> multi-line values are cut). Don't use this.
+
 # env-keys
 
 One list of a repo's environment variables, `env.keys.json`, and every other copy of them

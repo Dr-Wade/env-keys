@@ -1,0 +1,11 @@
+{
+  "name": "env-keys",
+  "version": "1.0.0",
+  "description": "One list of a repo's environment variables, checked against the code and an Infisical project, and written into Dokploy as vault references.",
+  "type": "module",
+  "bin": { "env-keys": "bin/env-keys.mjs" },
+  "files": ["bin", "src/lib.mjs"],
+  "engines": { "node": ">=22" },
+  "scripts": { "test": "node --test \"src/*.test.mjs\"" },
+  "license": "MIT"
+}
